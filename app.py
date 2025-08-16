@@ -1,11 +1,12 @@
+
 from flask import Flask, request, jsonify
-from flask_cors import CORS
+from flask_cors import CORS # pyright: ignore[reportMissingModuleSource]
 import pickle
 import os
 import numpy as np
 
 app = Flask(__name__)
-CORS(app, resources={r"/predict": {"origins": ["http://smart-disease-predictor-509.web.app", "https://smart-disease-predictor.onrender.com"]}})
+CORS(app, resources={r"/predict": {"origins": ["http://smart-disease-predictor-509.web.app", "https://smart-disease-backend.onrender.com"]}})
 
 with open('model.pkl', 'rb') as file:
     model = pickle.load(file)
